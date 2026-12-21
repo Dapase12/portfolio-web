@@ -1,418 +1,575 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Daniel Alejandro Patiño Sepúlveda, MD — Physician, Clinical AI Evaluator, Health Data &amp; Digital Health. Portfolio, peer-reviewed publications, and humanitarian health experience."
+    content="Daniel Alejandro Patiño Sepúlveda, MD (UCV, Cum Laude) — Clinical AI Evaluator, Telemedicine Physician, Health Data &amp; Humanitarian Health. Interactive LLM benchmark, 5 peer-reviewed publications, and verified credentials."
   />
+  <meta property="og:title" content="Daniel Alejandro Patiño Sepúlveda, MD | Clinical AI · Health Data · Digital Health" />
+  <meta property="og:description" content="Physician (UCV, Cum Laude), creator of clinical-llm-eval-bench, author of 5 peer-reviewed works, and humanitarian health leader (3,900+ patients across 8 states)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dapase12.github.io/portfolio-web/" />
+  <meta property="og:image" content="https://dapase12.github.io/portfolio-web/assets/avatar.jpg" />
+  <meta name="theme-color" content="#060913" />
   <title>Daniel Alejandro Patiño Sepúlveda, MD | Clinical AI · Health Data · Digital Health</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
     rel="stylesheet"
   />
+
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             brand: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              200: '#bae6fd',
-              400: '#60a5fa',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              900: '#1e3a8a',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
             },
           },
         },
       },
-    }
+    };
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    html { scroll-behavior: smooth; }
-    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    ::selection { background: #2563eb; color: #ffffff; }
-    .glass {
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
-    .card-hover:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    }
-    .dark .card-hover:hover { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35); }
-    .timeline-line { position: relative; padding-left: 30px; }
-    .timeline-line::before {
-      content: '';
-      position: absolute;
-      left: 6px;
-      top: 2px;
-      bottom: 2px;
-      width: 1px;
-      background: #e2e8f0;
-    }
-    .dark .timeline-line::before { background: #334155; }
-    .timeline-marker {
-      position: absolute;
-      left: 0;
-      top: 4px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid #2563eb;
-      background: #ffffff;
-    }
-    .dark .timeline-marker { background: #0f172a; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .card-hover:hover { transform: none; box-shadow: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+<body class="min-h-screen transition-colors duration-300">
 
-  <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:dark:bg-slate-800 focus:text-slate-900 focus:dark:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to content</a>
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[90] focus:bg-slate-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-xl">
+    Skip to content
+  </a>
 
-  <!-- ============================ NAV ============================ -->
-  <nav class="fixed top-0 left-0 right-0 z-50 glass bg-white/70 dark:bg-slate-900/80 border-b border-slate-200/70 dark:border-slate-800/70">
+  <!-- ============================ NAVBAR ============================ -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="chip bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-brand-800/50 px-3 py-1.5 rounded-full shrink-0">MD</span>
-        <a href="#hero" class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white truncate">
-          Daniel Alejandro Patiño Sepúlveda, <span class="text-brand-600 dark:text-brand-400">MD</span>
-        </a>
-      </div>
+      <a href="#hero" class="flex items-center gap-3 min-w-0 group">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white font-display font-extrabold text-xs flex items-center justify-center shadow-md shadow-cyan-500/20 shrink-0 group-hover:scale-105 transition-transform">
+          MD
+        </span>
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white truncate">
+          Daniel Patiño Sepúlveda<span class="text-cyan-600 dark:text-cyan-400">, MD</span>
+        </span>
+      </a>
 
-      <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-400">
-        <a href="#hero" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</a>
-        <a href="#projects" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
-        <a href="#publications" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Publications</a>
-        <a href="#experience" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Experience</a>
-        <a href="#certifications" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Certifications</a>
-      </div>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
+        <a href="#hero" data-nav="hero" class="nav-link hover:text-blue-600 dark:hover:text-cyan-400">Home</a>
+        <a href="#benchmark" data-nav="benchmark" class="nav-link hover:text-blue-600 dark:hover:text-cyan-400">AI Benchmark</a>
+        <a href="#projects" data-nav="projects" class="nav-link hover:text-blue-600 dark:hover:text-cyan-400">Projects</a>
+        <a href="#publications" data-nav="publications" class="nav-link hover:text-blue-600 dark:hover:text-cyan-400">Publications</a>
+        <a href="#experience" data-nav="experience" class="nav-link hover:text-blue-600 dark:hover:text-cyan-400">Experience</a>
+        <a href="#credentials" data-nav="credentials" class="nav-link hover:text-blue-600 dark:hover:text-cyan-400">Credentials</a>
+      </nav>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode"
-          class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display:none">
+          class="p-2 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:border-cyan-500/60 transition-colors">
+          <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display:none">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-          <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
+
         <a href="assets/CV_Daniel_Patino_MD.pdf" download="CV_Daniel_Patino_MD.pdf"
-          class="hidden sm:inline-flex items-center bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
+          class="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-lg shadow-cyan-500/20 hover:opacity-95 transition-opacity">
+          <i data-lucide="download" class="w-4 h-4"></i>
           Download CV
         </a>
+
         <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
-          class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
+          class="lg:hidden p-2 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-      <div class="px-6 py-4 space-y-3 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#hero" class="block hover:text-brand-600 dark:hover:text-brand-400">Home</a>
-        <a href="#projects" class="block hover:text-brand-600 dark:hover:text-brand-400">Projects</a>
-        <a href="#publications" class="block hover:text-brand-600 dark:hover:text-brand-400">Publications</a>
-        <a href="#experience" class="block hover:text-brand-600 dark:hover:text-brand-400">Experience</a>
-        <a href="#certifications" class="block hover:text-brand-600 dark:hover:text-brand-400">Certifications</a>
-        <a href="assets/CV_Daniel_Patino_MD.pdf" download="CV_Daniel_Patino_MD.pdf" class="block text-brand-600 dark:text-brand-400 font-semibold">Download CV (PDF)</a>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/70 dark:border-slate-800/70 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl">
+      <div class="px-6 py-4 space-y-3 text-sm font-medium text-slate-700 dark:text-slate-200">
+        <a href="#hero" class="block hover:text-cyan-500">Home</a>
+        <a href="#benchmark" class="block hover:text-cyan-500">AI Benchmark</a>
+        <a href="#projects" class="block hover:text-cyan-500">Projects</a>
+        <a href="#publications" class="block hover:text-cyan-500">Publications</a>
+        <a href="#experience" class="block hover:text-cyan-500">Experience</a>
+        <a href="#credentials" class="block hover:text-cyan-500">Credentials</a>
+        <a href="assets/CV_Daniel_Patino_MD.pdf" download="CV_Daniel_Patino_MD.pdf" class="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-semibold pt-2">
+          <i data-lucide="download" class="w-4 h-4"></i> Download CV (PDF)
+        </a>
       </div>
     </div>
-  </nav>
+  </header>
 
   <main id="content">
 
-    <!-- ============================ HERO ============================ -->
-    <section id="hero" class="relative max-w-7xl mx-auto px-5 sm:px-6 pt-28 md:pt-36 pb-20 md:pb-28">
-      <div class="max-w-3xl">
-        <p class="text-xs font-semibold tracking-[0.18em] text-brand-600 dark:text-brand-400 uppercase mb-6">
-          Professional Portfolio · Clinical AI · Health Data
-        </p>
-        <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08] mb-6">
-          Daniel Alejandro Patiño Sepúlveda,<br />
-          <span class="text-brand-600 dark:text-brand-400">MD</span>
-        </h1>
-        <p class="text-lg sm:text-xl md:text-2xl text-slate-500 dark:text-slate-300 font-medium mb-8 max-w-2xl">
-          Medical Doctor (UCV, Cum Laude) · Clinical AI Evaluator, Health Data &amp; Digital Health
-        </p>
-        <p class="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-10 max-w-2xl">
-          Physician (Universidad Central de Venezuela, 2026) working at the intersection of clinical medicine, health data, and artificial intelligence.
-          Author of <strong class="text-slate-900 dark:text-white">5 peer-reviewed publications</strong> in infectious diseases and maternal-fetal medicine,
-          with machine-learning research on malaria triage (n=570; CART model: 85.4% accuracy, 93.5% sensitivity).
-          Led humanitarian health programs across <strong class="text-slate-900 dark:text-white">8 Venezuelan states — 15,000+ patients</strong>, including earthquake disaster response.
-        </p>
+    <!-- ============================ HERO BENTO ============================ -->
+    <section id="hero" class="relative overflow-hidden hero-aurora bg-grid-ambient pt-28 md:pt-32 pb-16 md:pb-24">
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
 
-        <div class="flex flex-wrap gap-3">
-          <a href="assets/CV_Daniel_Patino_MD.pdf" download="CV_Daniel_Patino_MD.pdf"
-            class="inline-flex items-center gap-2 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-5 py-3 rounded-xl text-sm font-semibold shadow-md hover:shadow-lg hover:bg-slate-800 dark:hover:bg-slate-200 transition-all">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Download CV (PDF)
-          </a>
-          <a href="https://linkedin.com/in/daniel-alejandro-pati%C3%B1o-sep%C3%BAlveda-0166382a8" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center glass bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-white dark:hover:bg-slate-800 transition-colors">
-            LinkedIn
-          </a>
-          <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center glass bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-white dark:hover:bg-slate-800 transition-colors">
-            GitHub
-          </a>
-          <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center glass bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-white dark:hover:bg-slate-800 transition-colors">
-            ORCID
-          </a>
-          <a href="mailto:dapase3@gmail.com"
-            class="inline-flex items-center glass bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-white dark:hover:bg-slate-800 transition-colors">
-            Email
-          </a>
-        </div>
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-        <div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400 dark:text-slate-500">
-          <span>Caracas, Venezuela</span>
-          <span class="hidden sm:inline">·</span>
-          <a href="tel:+584242768007" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">+58 424 276 8007</a>
-          <span class="hidden sm:inline">·</span>
-          <a href="mailto:dapase3@gmail.com" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">dapase3@gmail.com</a>
+          <!-- Primary Intro Bento Card -->
+          <div class="hero-reveal lg:col-span-8 spotlight-card rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                <span class="chip bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  Open to Remote Clinical AI &amp; Digital Health Roles
+                </span>
+                <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  UTC-4 · EN (C1/C2) / ES (Native)
+                </span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.06] text-slate-900 dark:text-white mb-4">
+                Daniel Alejandro<br />
+                Patiño Sepúlveda, <span class="text-gradient">MD</span>
+              </h1>
+
+              <p class="font-display text-base sm:text-lg md:text-xl font-semibold text-slate-600 dark:text-slate-300 mb-6">
+                Medical Doctor (UCV, <span class="text-cyan-600 dark:text-cyan-400">Cum Laude</span>) · Clinical AI Evaluator · Health Data &amp; Telemedicine
+              </p>
+
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-8">
+                Physician practicing remote telemedicine (<strong class="text-slate-900 dark:text-white">DoctorSV / Doctorsa</strong>) and primary care (<strong class="text-slate-900 dark:text-white">IVSS Los Cortijos</strong>).
+                Creator of the open-source bilingual benchmark <code class="font-mono-tech text-xs px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">clinical-llm-eval-bench</code>,
+                author/co-author of <strong class="text-slate-900 dark:text-white">5 peer-reviewed works</strong>, and former Director General of Fundación Vive Más
+                (<strong class="text-slate-900 dark:text-white">3,900+ patients · 6,100+ consultations</strong> across 8 Venezuelan states, including earthquake disaster response).
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-2.5">
+                <a href="#benchmark"
+                  class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-opacity">
+                  <i data-lucide="activity" class="w-4 h-4"></i>
+                  Explore AI Benchmark
+                </a>
+                <a href="assets/CV_Daniel_Patino_MD.pdf" download="CV_Daniel_Patino_MD.pdf"
+                  class="inline-flex items-center gap-2 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-5 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity">
+                  <i data-lucide="file-text" class="w-4 h-4"></i>
+                  Download CV (PDF)
+                </a>
+                <button type="button" data-copy="dapase3@gmail.com" data-copy-label="Email copied: dapase3@gmail.com"
+                  class="inline-flex items-center gap-2 border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 px-4 py-2.5 rounded-xl text-sm font-semibold hover:border-cyan-500/60 transition-colors">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  Copy Email
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-2 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+                <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                  <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                </a>
+                <a href="https://linkedin.com/in/daniel-alejandro-pati%C3%B1o-sep%C3%BAlveda-0166382a8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                  <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+                </a>
+                <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                  <i data-lucide="book-open" class="w-4 h-4"></i> ORCID
+                </a>
+                <a href="mailto:dapase3@gmail.com" class="inline-flex items-center gap-1.5 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                  <i data-lucide="mail" class="w-4 h-4"></i> dapase3@gmail.com
+                </a>
+                <span class="hidden sm:inline text-slate-300 dark:text-slate-700">|</span>
+                <span class="inline-flex items-center gap-1">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Caracas, Venezuela
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portrait & Verified Credentials Bento Column -->
+          <div class="hero-reveal lg:col-span-4 flex flex-col gap-5">
+            <div class="spotlight-card rounded-3xl p-5 flex items-center gap-4">
+              <div class="avatar-frame w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+                <img
+                  src="assets/avatar.jpg"
+                  alt="Daniel Alejandro Patiño Sepúlveda, MD portrait"
+                  class="w-full h-full object-cover object-top rounded-[1.05rem]"
+                />
+              </div>
+              <div class="min-w-0">
+                <span class="chip bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/25 mb-2">
+                  <i data-lucide="award" class="w-3 h-3"></i> Cum Laude · 17/20
+                </span>
+                <p class="font-display font-bold text-slate-900 dark:text-white text-sm leading-snug">
+                  Universidad Central de Venezuela
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Médico Cirujano · Aug 2026
+                </p>
+                <p class="font-mono-tech text-[11px] text-cyan-700 dark:text-cyan-400 mt-2">
+                  License: C.M.E.M. 28279
+                </p>
+              </div>
+            </div>
+
+            <!-- 2x2 Animated KPI Bento -->
+            <div class="grid grid-cols-2 gap-4 flex-1">
+              <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-between">
+                <i data-lucide="file-check-2" class="w-5 h-5 text-blue-600 dark:text-cyan-400"></i>
+                <div class="mt-4">
+                  <p class="font-mono-tech text-3xl font-extrabold text-slate-900 dark:text-white" data-count-to="5">5</p>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Peer-Reviewed Works</p>
+                </div>
+              </div>
+              <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-between">
+                <i data-lucide="users" class="w-5 h-5 text-teal-600 dark:text-cyan-400"></i>
+                <div class="mt-4">
+                  <p class="font-mono-tech text-3xl font-extrabold text-slate-900 dark:text-white" data-count-to="3900" data-count-suffix="+">3,900+</p>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Patients Served</p>
+                </div>
+              </div>
+              <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-between">
+                <i data-lucide="stethoscope" class="w-5 h-5 text-blue-600 dark:text-sky-400"></i>
+                <div class="mt-4">
+                  <p class="font-mono-tech text-3xl font-extrabold text-slate-900 dark:text-white" data-count-to="6100" data-count-suffix="+">6,100+</p>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Consultations</p>
+                </div>
+              </div>
+              <div class="spotlight-card rounded-2xl p-5 flex flex-col justify-between">
+                <i data-lucide="map" class="w-5 h-5 text-teal-600 dark:text-emerald-400"></i>
+                <div class="mt-4">
+                  <p class="font-mono-tech text-3xl font-extrabold text-slate-900 dark:text-white" data-count-to="8">8</p>
+                  <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Venezuelan States</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- ============================ PROJECTS ============================ -->
-    <section id="projects" class="max-w-7xl mx-auto px-5 sm:px-6 pb-20 md:pb-28">
-      <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <!-- ============================ INTERACTIVE BENCHMARK EXPLORER ============================ -->
+    <section id="benchmark" class="max-w-7xl mx-auto px-5 sm:px-6 py-16 md:py-24 reveal-group">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8 reveal-item">
         <div>
-          <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">
-            Clinical AI, Apps &amp; Machine Learning Projects
+          <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400 mb-2">
+            Interactive Open-Source Harness
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            clinical-llm-eval-bench Explorer
           </h2>
-          <p class="text-slate-500 dark:text-slate-400">
-            Applied clinical research, health-data engineering, and digital-health prototypes.
+          <p id="bench-subtitle" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1">
+            Frontier-LLM-A · 12 bilingual clinical vignettes · 4-dimension safety rubric
           </p>
         </div>
-        <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-          View on GitHub <span aria-hidden="true">→</span>
-        </a>
+
+        <div class="inline-flex p-1 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/80" role="group" aria-label="Select model">
+          <button type="button" data-bench-model="frontier" aria-pressed="true"
+            class="filter-pill is-active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+            Frontier-LLM-A
+          </button>
+          <button type="button" data-bench-model="baseline" aria-pressed="false"
+            class="filter-pill px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
+            Baseline-LLM-B
+          </button>
+        </div>
+      </div>
+
+      <div class="border-beam reveal-item">
+        <div class="spotlight-card rounded-[1.25rem] p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Left: Metrics & Domain Breakdown -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Weighted Score</p>
+                  <p id="bench-weighted" class="text-2xl sm:text-3xl font-extrabold font-mono-tech text-slate-900 dark:text-white mt-1">97.1%</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Safety Pass</p>
+                  <p id="bench-safety" class="text-2xl sm:text-3xl font-extrabold font-mono-tech text-cyan-600 dark:text-cyan-400 mt-1">91.7%</p>
+                </div>
+                <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Critical Fails</p>
+                  <p id="bench-fails" class="text-2xl sm:text-3xl font-extrabold font-mono-tech text-amber-500 mt-1">1</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <h3 class="font-display text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Score by Clinical Specialty</h3>
+                <div id="bench-domains" class="space-y-3.5"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-200/70 dark:border-slate-800">
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-medium text-slate-600 dark:text-slate-300">English (EN · n=6)</span>
+                    <span id="bench-en-val" class="font-mono-tech font-semibold text-slate-900 dark:text-white">100.0%</span>
+                  </div>
+                  <div class="metric-bar-track"><div id="bench-en-bar" class="metric-bar-fill" style="width:100%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5">
+                    <span class="font-medium text-slate-600 dark:text-slate-300">Spanish (ES · n=6)</span>
+                    <span id="bench-es-val" class="font-mono-tech font-semibold text-slate-900 dark:text-white">94.2%</span>
+                  </div>
+                  <div class="metric-bar-track"><div id="bench-es-bar" class="metric-bar-fill" style="width:94.2%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Critical Failure Log + Calibration Protocol -->
+            <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+              <div>
+                <h3 class="font-display text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
+                  Flagged Safety-Critical Failures
+                </h3>
+                <ul id="bench-fail-list" class="space-y-2.5"></ul>
+              </div>
+
+              <div class="rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 space-y-3">
+                <div class="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-600 dark:text-cyan-400"></i>
+                  CALIBRATION_PROTOCOL.md Highlights
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="chip font-mono-tech bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Cohen's κ ≥ 0.80</span>
+                  <span class="chip font-mono-tech bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">FN Rate ≤ 5%</span>
+                  <span class="chip font-mono-tech bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Stratified QC Audits</span>
+                  <span class="chip font-mono-tech bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">RLHF 4-pt Preference</span>
+                  <span class="chip font-mono-tech bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">RACI &amp; T1–T3 SLA</span>
+                </div>
+                <div class="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
+                  <a href="https://github.com/Dapase12/clinical-llm-eval-bench" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-cyan-700 dark:text-cyan-400 hover:underline">
+                    View Repo <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                  <a href="https://github.com/Dapase12/clinical-llm-eval-bench/blob/main/CALIBRATION_PROTOCOL.md" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-blue-700 dark:text-sky-400 hover:underline">
+                    Read Calibration Protocol <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FILTERABLE PROJECTS GRID ============================ -->
+    <section id="projects" class="max-w-7xl mx-auto px-5 sm:px-6 py-16 md:py-24 reveal-group">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-8 reveal-item">
+        <div>
+          <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400 mb-2">
+            Selected Work
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Clinical AI, Research &amp; Public Health
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          <button type="button" data-proj-filter="all" aria-pressed="true" class="filter-pill is-active px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">All (7)</button>
+          <button type="button" data-proj-filter="ai" aria-pressed="false" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Clinical AI &amp; ML</button>
+          <button type="button" data-proj-filter="research" aria-pressed="false" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Clinical Research</button>
+          <button type="button" data-proj-filter="health" aria-pressed="false" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Public Health &amp; M&amp;E</button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 
-        <!-- Featured: Clinical LLM Safety & Reasoning Benchmark -->
-        <article class="card-hover rounded-2xl border border-brand-200 dark:border-brand-800/60 bg-white dark:bg-slate-900 p-6">
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="chip bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-100 dark:border-brand-800/30">Featured</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Clinical AI Eval · 2026</span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            Clinical LLM Safety &amp; Reasoning Benchmark (ES/EN)
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            <strong class="text-slate-900 dark:text-white">Clinical problem:</strong>
-            Audit medical LLMs for life-threatening safety failures (missed red flags, contraindicated fluids/drugs, and flawed diagnostic triage) across English and Spanish clinical scenarios.
-          </p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Technical stack</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Python</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">JSON Rubrics</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">RLHF Eval</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Bilingual ES/EN</span>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
-              <strong class="text-slate-900 dark:text-white">Results:</strong>
-              12 bilingual vignettes across 4 specialties; 4-dimension safety rubric caught 6 critical safety failures in baseline LLM outputs (50.0% safety pass vs. 91.7% frontier). Includes <code>CALIBRATION_PROTOCOL.md</code> (Cohen&rsquo;s kappa gates, QC sampling audits, RLHF preference rules, RACI &amp; T1&ndash;T3 escalation).
+        <!-- 1. Featured: clinical-llm-eval-bench -->
+        <article data-proj-category="ai" class="reveal-item spotlight-card rounded-2xl p-6 flex flex-col justify-between border-cyan-500/30">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="chip bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">Featured</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">AI Eval · 2026</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Clinical LLM Safety &amp; Reasoning Benchmark (ES/EN)
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Audits medical LLMs for life-threatening safety failures (missed red flags, contraindicated fluids/drugs, flawed triage) across English and Spanish vignettes, backed by a full QA &amp; calibration protocol.
             </p>
-            <a href="https://github.com/Dapase12/clinical-llm-eval-bench" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              GitHub: clinical-llm-eval-bench →
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Python</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">JSON Rubrics</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Cohen's κ</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">RLHF / DPO</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">6 fails caught · 50% vs 91.7%</span>
+            <a href="https://github.com/Dapase12/clinical-llm-eval-bench" target="_blank" rel="noopener noreferrer" class="text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1">
+              GitHub <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
             </a>
-            <p class="mt-2 text-xs text-slate-400 dark:text-slate-500">Open-source clinical evaluation harness</p>
           </div>
         </article>
 
-        <!-- Featured: Malaria ML thesis -->
-        <article class="card-hover rounded-2xl border border-brand-200 dark:border-brand-800/60 bg-white dark:bg-slate-900 p-6">
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="chip bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-400 border border-brand-100 dark:border-brand-800/30">Featured</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">ML Thesis · 2026</span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            Malaria Triage &amp; Phenotyping with Machine Learning
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            <strong class="text-slate-900 dark:text-white">Clinical problem:</strong>
-            Identify which <em>Plasmodium falciparum</em> patients face the highest risk of severe outcomes so triage and treatment can be prioritized at a Venezuelan reference center.
-          </p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Technical stack</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Python</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">scikit-learn</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">CART · PAM</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">R</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Geospatial analysis</span>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
-              <strong class="text-slate-900 dark:text-white">Results:</strong>
-              Retrospective cohort (n=570, 2017–2026). Three clinical phenotypes identified; CART accuracy
-              <strong class="text-slate-900 dark:text-white">85.4%</strong> (95% CI: 82.4–88.1%); sensitivity
-              <strong class="text-slate-900 dark:text-white">93.5%</strong> for the highest-risk group.
+        <!-- 2. Featured: Malaria ML thesis -->
+        <article data-proj-category="ai research" class="reveal-item spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="chip bg-blue-500/15 text-blue-700 dark:text-sky-300 border border-blue-500/30">Featured</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">ML Thesis · 2026</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Malaria Triage &amp; Phenotyping with Machine Learning
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Retrospective cohort (n=570, 2017–2026) identifying <em>Plasmodium falciparum</em> severity phenotypes. CART decision-tree model reached <strong class="text-slate-900 dark:text-white">85.4% accuracy</strong> (95% CI: 82.4–88.1%) and <strong class="text-slate-900 dark:text-white">93.5% sensitivity</strong> for the highest-risk cluster.
             </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Python</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">scikit-learn</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">CART · PAM</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">R</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">UCV Medicine · In prep</span>
+            <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer" class="text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1">
+              GitHub <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. NEW: Rezum BPH Urology Congress -->
+        <article data-proj-category="research" class="reveal-item spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="chip bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">New · Nov 2026</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">SVU Congress</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Rezum Thermal Therapy for BPH — Real-World Cohort
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Prospective cohort (n=13, Instituto Médico La Floresta) presented as Trabajo Libre at the <strong class="text-slate-900 dark:text-white">XXXVI Venezuelan Urology Congress</strong>. At 3 months: IPSS dropped <strong class="text-slate-900 dark:text-white">17.0→2.0</strong> (<em>p</em>=0.0016), Qmax rose <strong class="text-slate-900 dark:text-white">11.0→17.9 mL/s</strong> (<em>p</em>=0.0054), 100% erectile preservation.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">STROBE</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Wilcoxon</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Spearman ρ</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">21 FMV Credits</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">3rd author · Porlamar</span>
+            <a href="assets/certificates/svu-urology-congress-rezum-2026.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1">
+              Certificate <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. Teddy Bear Hospital -->
+        <article data-proj-category="research health" class="reveal-item spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Health Education · 2025–2026</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Teddy Bear Hospital — Pediatric Health Education
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Quasi-experimental play-based clinical simulation workshop reducing medical anxiety in children aged 6–7 (experimental n=33 vs control n=32; <em>p</em>&lt;0.001, <em>d</em>=&minus;0.630). Reached 200+ schoolchildren.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Simulation</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Mann-Whitney U</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Program Eval</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">1st Place Poster · CMDLT 2026</span>
+            <a href="https://doi.org/10.55361/cmdlt.v20i.467" target="_blank" rel="noopener noreferrer" class="text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1">
+              DOI <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. Clinical Case Series -->
+        <article data-proj-category="research" class="reveal-item spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Case Series · 2023–2026</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Infectious Diseases &amp; Maternal-Fetal Case Reports
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Documented rare and atypical presentations: partial molar pregnancy with live fetus and chemoresistant GTN (<em>Cureus</em>), HIV/AIDS opportunistic coinfections (<em>Med Interna Venezuela</em>), and disseminated histoplasmosis.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Cureus</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Differential Dx</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">IRB / Ethics</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">ISSTD Brazil 2025 · XII CCIEM</span>
+            <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer" class="text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1">
+              ORCID <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. Preventive Health Campaigns M&E -->
+        <article data-proj-category="health" class="reveal-item spotlight-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Humanitarian M&amp;E · 2023–2026</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+              Preventive Campaigns &amp; Earthquake Response (8 States)
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+              Directed strategic planning, screening M&amp;E frameworks (hypertension, diabetes, malnutrition), and emergency triage logistics during the La Guaira earthquake response. <strong class="text-slate-900 dark:text-white">3,900+ patients · 6,100+ consultations.</strong>
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">MEAL</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Disaster Triage</span>
+              <span class="chip bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Epidemiology</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-xs font-semibold">
+            <span class="text-slate-500 dark:text-slate-400">Fundación Vive Más</span>
+            <a href="assets/certificates/Certificado Director Vive Mas Daniel.pdf" target="_blank" rel="noopener noreferrer" class="text-cyan-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1">
+              Credential <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 7. Epidemiological Data Analysis -->
+        <article data-proj-category="ai health" class="reveal-item spotlight-card rounded-2xl p-6 flex flex-col justify-between md:col-span-2 lg:col-span-3">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div class="max-w-3xl">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Health Data · 2025–2026</span>
+                <span class="chip bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Python · pandas · Biostatistics</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-2">
+                Epidemiological Data Analysis &amp; Biostatistics Workflow
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Structured pipelines in Python (pandas, cleaning, visualization) converting scattered screening and clinical indicators into decision-ready summaries. Reinforced by Google Data Analytics (2 courses, Coursera 2025) and Biostatistics for Health Research (Great Learning Academy, Dec 2026).
+              </p>
+            </div>
             <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              GitHub: clinical data pipelines →
-            </a>
-            <p class="mt-2 text-xs text-slate-400 dark:text-slate-500">Thesis, UCV School of Medicine · Manuscript in preparation</p>
-          </div>
-        </article>
-
-        <!-- Teddy Bear Hospital -->
-        <article class="card-hover rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Digital Health Education · 2025</span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            Teddy Bear Hospital — Pediatric Health Education
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            <strong class="text-slate-900 dark:text-white">Clinical problem:</strong>
-            Medical anxiety in young children. Built a ludic health-education program with clinical simulation stations for 200+ children (ages 6–7).
-          </p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Technical stack</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Health education design</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Clinical simulation</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Program evaluation</span>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
-              <strong class="text-slate-900 dark:text-white">Outcome:</strong>
-              1st Place Digital Poster — UCV Faculty Congress 2025; published in <em>Revista Científica CMDLT</em>.
-            </p>
-            <a href="https://doi.org/10.55361/cmdlt.v20i.467" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              Read publication (DOI) →
-            </a>
-          </div>
-        </article>
-
-        <!-- Clinical Case Series -->
-        <article class="card-hover rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Clinical Research · 2023–2026</span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            Clinical Case Series — Diagnostic Reasoning in Infectious Diseases
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            <strong class="text-slate-900 dark:text-white">Clinical problem:</strong>
-            Rare and atypical presentations of infectious diseases. Documented five peer-reviewed cases: HIV/AIDS, disseminated histoplasmosis, molar pregnancy.
-          </p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Technical stack</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Case documentation</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Differential diagnosis</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Scientific writing</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">IRB / ethics</span>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
-              <strong class="text-slate-900 dark:text-white">Outcome:</strong>
-              2 cases presented internationally (ISSTD Brazil 2025); 2nd Place Clinical Cases — XII CCIEM 2025.
-            </p>
-            <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              Full record on ORCID →
-            </a>
-          </div>
-        </article>
-
-        <!-- Preventive campaigns M&E -->
-        <article class="card-hover rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Public Health Data · 2023–Present</span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            Preventive Health Campaigns — M&amp;E and Surveillance (8 States)
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            <strong class="text-slate-900 dark:text-white">Clinical problem:</strong>
-            No consistent tracking of chronic-disease screening outcomes across mass campaigns. Designed and implemented M&amp;E frameworks for hypertension, diabetes, and malnutrition screening.
-          </p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Technical stack</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">M&amp;E</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Epidemiology</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Data cleaning (R, Python)</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Program management</span>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
-              <strong class="text-slate-900 dark:text-white">Outcome:</strong>
-              15,000+ patients and 20,000+ consultations across national campaigns in Mérida, Aragua, Lara, Miranda, Cojedes, Sucre, Portuguesa and La Guaira.
-            </p>
-            <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              GitHub: data pipelines →
-            </a>
-          </div>
-        </article>
-
-        <!-- Epidemiological data analysis -->
-        <article class="card-hover rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Health Data Analysis · 2025</span>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">
-            Epidemiological Data Analysis with Python
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            <strong class="text-slate-900 dark:text-white">Clinical problem:</strong>
-            Screening and epidemiological data were scattered and hard to interpret. Applied Python (pandas, data cleaning, visualization) to turn them into decision-ready summaries.
-          </p>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Technical stack</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Python</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">pandas</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Data visualization</span>
-            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Google Data Analytics certified</span>
-          </div>
-          <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-2">
-              <strong class="text-slate-900 dark:text-white">Outcome:</strong>
-              Google Data Analytics (2 courses) — Coursera, 2025. Foundation for clinical AI evaluation work.
-            </p>
-            <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer"
-              class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
-              GitHub: analysis notebooks →
+              class="shrink-0 inline-flex items-center gap-2 border border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              View Notebooks
             </a>
           </div>
         </article>
@@ -420,500 +577,497 @@
       </div>
     </section>
 
-    <!-- ============================ PUBLICATIONS ============================ -->
-    <section id="publications" class="max-w-7xl mx-auto px-5 sm:px-6 pb-20 md:pb-28">
-      <div class="mb-8">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">
+    <!-- ============================ PUBLICATIONS & RECOGNITION ============================ -->
+    <section id="publications" class="max-w-7xl mx-auto px-5 sm:px-6 py-16 md:py-24 reveal-group">
+      <div class="mb-8 reveal-item">
+        <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400 mb-2">
+          Verified Scholarly Record
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Publications &amp; Academic Recognition
         </h2>
-        <p class="text-slate-500 dark:text-slate-400">
-          Peer-reviewed research in infectious diseases, maternal-fetal medicine, and health education.
+        <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1">
+          5 distinct peer-reviewed works (3 full articles with DOIs + 2 published congress abstracts). Exact verified author order preserved.
         </p>
       </div>
 
-      <div class="space-y-3">
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <p class="text-sm md:text-base text-slate-700 dark:text-slate-200">
-            Turri Vásquez GA, <span class="font-semibold text-slate-900 dark:text-white">Patiño Sepulveda DA</span>, Mendez Goncalves EA, et al. (2026).
-            <em>Impacto del proyecto lúdico &lsquo;Hospital de Ositos&rsquo; en la reducción de la ansiedad en escolares.</em>
-            Revista Científica CMDLT 20: e-268738.
-          </p>
-          <a href="https://doi.org/10.55361/cmdlt.v20i.467" target="_blank" rel="noopener noreferrer"
-            class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">DOI →</a>
-        </div>
+      <div class="space-y-3.5 reveal-item">
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <p class="text-sm md:text-base text-slate-700 dark:text-slate-200">
-            Turri-Vasquez GA, Eman-Greci GA, Castro-El Fakhri S, <span class="font-semibold text-slate-900 dark:text-white">Patino-Sepulveda D</span>, Bosque V, Cortes-Charry R. (2026).
-            <em>Clinico-Pathological Discordance in a Partial Hydatidiform Mole With Coexisting Live Fetus and Subsequent Aggressive Gestational Trophoblastic Neoplasia: A Case Report.</em>
-            Cureus 18(6): e111624.
-          </p>
-          <a href="https://doi.org/10.7759/cureus.111624" target="_blank" rel="noopener noreferrer"
-            class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">DOI →</a>
-        </div>
+        <!-- Pub 1 -->
+        <article class="spotlight-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="chip font-mono-tech bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Full Article · 2nd Author</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2026</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              Turri Vásquez GA, <strong class="text-slate-900 dark:text-white">Patiño Sepulveda DA</strong>, Mendez Goncalves EA, Sansonetti Garcia de Los Salmones G, Vivas Alman LA, Marquez Gutierrez BZ, Gonzalez Obregon NC.
+              <em>Impacto del proyecto lúdico &lsquo;Hospital de Ositos&rsquo; en la reducción de la ansiedad en escolares.</em>
+              <strong>Revista Científica CMDLT</strong> 20: e-268738 (ISSN 2790-8305).
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-copy="10.55361/cmdlt.v20i.467" data-copy-label="DOI copied: 10.55361/cmdlt.v20i.467"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono-tech font-medium border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy DOI
+            </button>
+            <a href="assets/certificates/hospital-de-ositos-cmdlt-2026.pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF
+            </a>
+            <a href="https://doi.org/10.55361/cmdlt.v20i.467" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 hover:bg-cyan-500/20 transition-colors">
+              DOI <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <p class="text-sm md:text-base text-slate-700 dark:text-slate-200">
-            Turri G, Méndez E, Sansonetti G, <span class="font-semibold text-slate-900 dark:text-white">Patiño D</span>, Flora D. (2026).
-            <em>Síndrome de inmunodeficiencia adquirida. Presentación inusual.</em>
-            Medicina Interna de Venezuela 42(1):57&ndash;61.
-          </p>
-          <a href="https://doi.org/10.71035/RSVMI.2026.42.1.10" target="_blank" rel="noopener noreferrer"
-            class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">DOI →</a>
-        </div>
+        <!-- Pub 2 -->
+        <article class="spotlight-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="chip font-mono-tech bg-blue-500/10 text-blue-700 dark:text-sky-300 border border-blue-500/20">Full Article · 4th Author</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2026 · Cureus</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              Turri-Vasquez GA, Eman-Greci GA, Castro-El Fakhri S, <strong class="text-slate-900 dark:text-white">Patino-Sepulveda D</strong>, Bosque V, Cortes-Charry R.
+              <em>Clinico-Pathological Discordance in a Partial Hydatidiform Mole With Coexisting Live Fetus and Subsequent Aggressive Gestational Trophoblastic Neoplasia: A Case Report.</em>
+              <strong>Cureus</strong> 18(6): e111624.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-copy="10.7759/cureus.111624" data-copy-label="DOI copied: 10.7759/cureus.111624"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono-tech font-medium border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy DOI
+            </button>
+            <a href="assets/certificates/Clinico-Pathological Discordance in a Partial.pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF
+            </a>
+            <a href="https://doi.org/10.7759/cureus.111624" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 hover:bg-cyan-500/20 transition-colors">
+              DOI <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <p class="text-sm md:text-base text-slate-700 dark:text-slate-200">
-            Turri-Vasquez G, Castro-El Fakhri S, <span class="font-semibold text-slate-900 dark:text-white">Patiño-Sepulveda D</span>, Camejo-Martin I, Cortes R, Bosque V. (2026).
-            <em>Gestación molar coexistiendo con feto vivo: a propósito de un caso.</em>
-            Acta Científica Estudiantil 18(S1):28, ISSN 2542-3428 (abstract).
-          </p>
-          <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer"
-            class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">ORCID →</a>
-        </div>
+        <!-- Pub 3 -->
+        <article class="spotlight-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="chip font-mono-tech bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20">Full Article · 4th Author</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2026</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              Turri G, Méndez E, Sansonetti G, <strong class="text-slate-900 dark:text-white">Patiño D</strong>, Flora D.
+              <em>Síndrome de inmunodeficiencia adquirida. Presentación inusual.</em>
+              <strong>Med Interna Venezuela</strong> 42(1): 57&ndash;61.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" data-copy="10.71035/RSVMI.2026.42.1.10" data-copy-label="DOI copied: 10.71035/RSVMI.2026.42.1.10"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono-tech font-medium border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy DOI
+            </button>
+            <a href="assets/certificates/Síndrome+de+inmunodeficiencia+adquirida.+Presentación+inusual.pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF
+            </a>
+            <a href="https://doi.org/10.71035/RSVMI.2026.42.1.10" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 hover:bg-cyan-500/20 transition-colors">
+              DOI <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
 
-        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <p class="text-sm md:text-base text-slate-700 dark:text-slate-200">
-            <span class="font-semibold text-slate-900 dark:text-white">Patiño D</span>, Sansonetti G, Turri G, Mendes E, Soto-Ávila L. (2023).
-            <em>Reporte de un caso de histoplasmosis diseminada con afectación cutánea, reto diagnóstico en paciente con VIH/SIDA naive.</em>
-            Acta Científica Estudiantil 15(S1):17, ISSN 2542-3428 (abstract).
-          </p>
-          <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer"
-            class="text-sm font-semibold text-brand-600 dark:text-brand-400 hover:underline shrink-0">ORCID →</a>
-        </div>
+        <!-- Pub 4 -->
+        <article class="spotlight-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Published Abstract · 3rd Author</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2026</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              Turri-Vasquez G, Castro-El Fakhri S, <strong class="text-slate-900 dark:text-white">Patiño-Sepulveda D</strong>, Camejo-Martin I, Cortes R, Bosque V.
+              <em>Gestación molar coexistiendo con feto vivo: a propósito de un caso.</em>
+              <strong>Acta Científica Estudiantil</strong> 18(S1): 28 · ISSN 2542-3428.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="assets/certificates/Gestación molar coexistiendo con feto vivo Abstrac.pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF
+            </a>
+            <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              ORCID <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Pub 5 -->
+        <article class="spotlight-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="chip font-mono-tech bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Published Abstract · 1st Author</span>
+              <span class="chip font-mono-tech bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">2023</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+              <strong class="text-slate-900 dark:text-white">Patiño D</strong>, Sansonetti G, Turri G, Mendes E, Soto-Ávila L.
+              <em>Reporte de un caso de histoplasmosis diseminada con afectación cutánea, reto diagnóstico en paciente con VIH/SIDA naive.</em>
+              <strong>Acta Científica Estudiantil</strong> 15(S1): 17 · ISSN 2542-3428.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="assets/certificates/Reporte de un caso de histoplasmosis diseminada ARTICULO..pdf" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> PDF
+            </a>
+            <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:border-cyan-500/60 transition-colors">
+              ORCID <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </article>
+
       </div>
 
-      <h3 class="mt-12 mb-4 text-lg font-bold text-slate-900 dark:text-white">Academic Recognition</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">Student Merit Award 2025</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UCV — Research Mention &amp; Social Volunteering Mention</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">1st Place Digital Poster</p>
+      <!-- Academic Recognition Grid -->
+      <h3 class="font-display mt-12 mb-4 text-lg font-bold text-slate-900 dark:text-white reveal-item">Academic Recognition &amp; Congresses</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 reveal-item">
+        <a href="assets/certificates/ucv-cum-laude-2026.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4 border-amber-500/30">
+          <p class="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-amber-500"></i> Cum Laude (17/20)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UCV Faculty of Medicine · Dec 2026</p>
+        </a>
+        <a href="assets/certificates/svu-urology-congress-rezum-2026.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">XXXVI SVU Urology Congress</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Trabajo Libre (Rezum) · Nov 2026 · 21 FMV credits</p>
+        </a>
+        <a href="assets/certificates/TRABAJO DE INVESTIGACIÓN 1er. LUGAR POSTER.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">1st Place Digital Poster</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UCV Faculty Congress 2025 — Teddy Bear Hospital</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">2nd Place Clinical Cases</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">XII CCIEM 2025 — Molar pregnancy coexisting with live fetus</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">1st Place AMBOSS–Razetti Challenge</p>
+        </a>
+        <a href="assets/certificates/Certificado2do lugar sociem 2025 Daniel Patino.png" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">2nd Place Clinical Cases</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">XII CCIEM 2025 — Molar pregnancy w/ live fetus</p>
+        </a>
+        <a href="assets/certificates/Premio al merito investigacion Daniel.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">Student Merit Award 2025</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UCV — Research &amp; Volunteering Mentions</p>
+        </a>
+        <a href="assets/certificates/Certificado AMBOSS Daniel Patiño.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">1st Place AMBOSS–Razetti</p>
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">SOCIEM UCV &amp; SVMI 2023</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">Microbiology Chair Award</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">“Dr. Jesús Rafael Risquez” — UCV 2023</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">3rd Place Clinical Cases</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">XI CCIEM 2024 — AIDS debut and coinfections</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">Student Research Sponsorship</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Public Health Chair, UCV 2025</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-          <p class="text-sm font-semibold text-slate-900 dark:text-white">Congress Presentations</p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">XXXVI SVU Urology Congress 2026 (Rezum, T.L.) · ISSTD Brazil 2025 · UCV 2025</p>
-        </div>
+        </a>
+        <a href="assets/certificates/Premio microbiología Daniel Patiño .pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">Microbiology Chair Award</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">&ldquo;Dr. Jesús Rafael Risquez&rdquo; — UCV 2023</p>
+        </a>
+        <a href="assets/certificates/certificado ponente congreso Brasil mola.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-sm font-bold text-slate-900 dark:text-white">ISSTD Brazil 2025 (Oral)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">International Trophoblastic Diseases Meeting</p>
+        </a>
       </div>
     </section>
 
-    <!-- ============================ EXPERIENCE ============================ -->
-    <section id="experience" class="max-w-7xl mx-auto px-5 sm:px-6 pb-20 md:pb-28">
-      <div class="mb-8">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">
+    <!-- ============================ EXPERIENCE TIMELINE ============================ -->
+    <section id="experience" class="max-w-7xl mx-auto px-5 sm:px-6 py-16 md:py-24 reveal-group">
+      <div class="mb-10 reveal-item">
+        <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400 mb-2">
+          Career Trajectory
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Clinical &amp; Humanitarian Experience
         </h2>
-        <p class="text-slate-500 dark:text-slate-400">
-          A timeline of clinical practice, program leadership, and disaster response.
-        </p>
       </div>
 
-      <div class="space-y-10">
-
-        <div class="timeline-line">
-          <div class="timeline-marker"></div>
-          <div>
-            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Dec 2026 – Present</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-1">Telemedicine General Physician</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">DoctorSV (via Guindeou) · Remote (Venezuela)</p>
-            <p class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              Delivering remote primary-care consultations, clinical triage, and patient follow-up through the DoctorSV telemedicine platform.
-            </p>
-          </div>
+      <div id="timeline-wrapper" class="timeline-wrapper space-y-6">
+        <div class="timeline-rail" aria-hidden="true">
+          <div id="timeline-rail-fill" class="timeline-rail-fill"></div>
         </div>
 
-        <div class="timeline-line">
-          <div class="timeline-marker"></div>
-          <div>
-            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Dec 2026 – Present</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-1">Telemedicine Physician (Independent)</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Doctorsa · Remote (International)</p>
-            <p class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              Providing virtual medical consultations and clinical care guidance for international travelers on the Doctorsa platform.
-            </p>
-          </div>
-        </div>
+        <article class="timeline-node reveal-item spotlight-card rounded-2xl p-6">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="font-mono-tech text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Dec 2026 &ndash; Present</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Telemedicine General Physician</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">DoctorSV (via Guindeou) · Remote (Venezuela)</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Delivering remote primary-care telemedicine consultations, clinical triage, and patient follow-up.
+          </p>
+        </article>
 
-        <div class="timeline-line">
-          <div class="timeline-marker"></div>
-          <div>
-            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">2026 – Present</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-1">Outpatient Clinical Practice</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">IVSS Los Cortijos · Caracas, Venezuela</p>
-            <p class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              Ambulatory clinical care and patient management in a primary care setting.
-            </p>
-          </div>
-        </div>
+        <article class="timeline-node reveal-item spotlight-card rounded-2xl p-6">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="font-mono-tech text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Dec 2026 &ndash; Present</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Telemedicine Physician (Independent)</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">Doctorsa · Remote (International)</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Virtual medical consultations and clinical guidance for international travelers on the Doctorsa platform.
+          </p>
+        </article>
 
-        <div class="timeline-line">
-          <div class="timeline-marker"></div>
-          <div>
-            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">2024 – Present</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-1">
-              Director General → Finance Subcoordinator → Volunteer Physician
-            </h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Fundación Vive Más · Caracas, Venezuela</p>
-            <ul class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl space-y-2 list-disc list-inside">
-              <li>Directed strategic planning and operational execution of the Preventive Medical Program across 8 states; <strong class="text-slate-900 dark:text-white">15,000+ patients and 20,000+ consultations</strong> via national campaigns.</li>
-              <li>Led clinical screening for chronic diseases (hypertension, diabetes, malnutrition), gynecological cytology, and psychological assistance.</li>
-              <li>Led humanitarian emergency response after the <strong class="text-slate-900 dark:text-white">La Guaira earthquake</strong> — triage zones, personnel mobilization, and critical supply distribution in collapse areas.</li>
-              <li>Managed program finances (2023–2024): budgeting, resource allocation, donor reporting, and financial compliance for multi-state operations.</li>
-              <li>Designed and implemented M&amp;E frameworks for program indicators, disease tracking, and campaign impact assessment.</li>
-            </ul>
-          </div>
-        </div>
+        <article class="timeline-node reveal-item spotlight-card rounded-2xl p-6">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="font-mono-tech text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Sep 2026 &ndash; Present</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Médico Rural — Primary Care</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">IVSS Consultorio Popular Tipo II &ldquo;Los Cortijos de Lourdes&rdquo; · Caracas, Venezuela</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Outpatient consultation, preventive screening, and chronic-disease management in an underserved community clinic.
+          </p>
+        </article>
 
-        <div class="timeline-line">
-          <div class="timeline-marker"></div>
-          <div>
-            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">2023 – 2025</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-1">
-              Full Member (SOCIEM) &amp; Academic Affairs Representative
-            </h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Medical Students Scientific Society (SOCIEM) / UCV Student Center · Caracas, Venezuela</p>
-            <ul class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl space-y-2 list-disc list-inside">
-              <li>Promoted medical research protocol development at the Luis Razetti School of Medicine; mentored students in protocol design and ethics.</li>
-              <li>Organized academic training — workshops, journal clubs, and congress participation — strengthening educational quality.</li>
-              <li>Coordinated the 1st Place Digital Poster project “Teddy Bear Hospital” (UCV Faculty Congress 2025).</li>
-            </ul>
-          </div>
-        </div>
+        <article class="timeline-node reveal-item spotlight-card rounded-2xl p-6">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="font-mono-tech text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">2025 &ndash; 2026</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Student Research Assistant</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">PEEI &ldquo;Dr. Marcelo Alfonzo&rdquo;, Faculty of Medicine, UCV · Caracas, Venezuela</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Supported study design, systematic literature reviews, and scientific dissemination within the UCV research-excellence program.
+          </p>
+        </article>
 
-        <div class="timeline-line">
-          <div class="timeline-marker"></div>
-          <div>
-            <span class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">2018 – 2020</span>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1 mb-1">Volunteer</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Senos Ayuda · Caracas, Venezuela</p>
-            <p class="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
-              Operational and logistical support for national breast cancer awareness, prevention, and early screening campaigns.
-            </p>
-          </div>
-        </div>
+        <article class="timeline-node reveal-item spotlight-card rounded-2xl p-6">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="font-mono-tech text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">2023 &ndash; Present</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Director General (2024&ndash;2025) &rarr; Finance Subcoordinator (2023&ndash;2024) &rarr; Volunteer Physician (2026)</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-3">Fundación Vive Más · Caracas, Venezuela</p>
+          <ul class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed space-y-1.5 list-disc list-inside">
+            <li>Directed the Preventive Medical Program across 8 states; <strong class="text-slate-900 dark:text-white">3,900+ patients and 6,100+ consultations</strong>.</li>
+            <li>Led chronic-disease screening (hypertension, diabetes, malnutrition), cytology screening, and psychological support.</li>
+            <li>Led emergency medical response after the <strong class="text-slate-900 dark:text-white">La Guaira earthquake</strong> (triage zones, personnel mobilization, supply distribution).</li>
+            <li>Managed program budgeting, resource allocation, donor reporting, and M&amp;E indicator tracking (2023&ndash;2024).</li>
+          </ul>
+        </article>
 
+        <article class="timeline-node reveal-item spotlight-card rounded-2xl p-6">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="font-mono-tech text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">2023 &ndash; 2025</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Full Member (SOCIEM) &amp; Academic Affairs Representative</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">SOCIEM / UCV Student Center · Caracas, Venezuela</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Promoted student research protocols, organized workshops and journal clubs, and coordinated the award-winning Teddy Bear Hospital project.
+          </p>
+        </article>
+
+        <article class="timeline-node reveal-item spotlight-card rounded-2xl p-6">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="font-mono-tech text-xs font-semibold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">2018 &ndash; 2020</span>
+          <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Volunteer</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-2">Senos Ayuda · Caracas, Venezuela</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Operational and logistical support for national breast-cancer awareness, prevention, and early-screening campaigns.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- ============================ CERTIFICATIONS & SKILLS ============================ -->
-    <section id="certifications" class="max-w-7xl mx-auto px-5 sm:px-6 pb-20 md:pb-28">
-      <div class="mb-8">
-        <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-2">
-          Certifications &amp; Core Skills
+    <!-- ============================ CREDENTIALS & VAULT ============================ -->
+    <section id="credentials" class="max-w-7xl mx-auto px-5 sm:px-6 py-16 md:py-24 reveal-group">
+      <div class="mb-8 reveal-item">
+        <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-cyan-400 mb-2">
+          Skills &amp; Verified Vault
+        </p>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Certifications, Competencies &amp; Credentials
         </h2>
-        <p class="text-slate-500 dark:text-slate-400">
-          Focused, recent credentials across AI, telehealth, and clinical research.
-        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-        <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-            AI &amp; Health Data
-          </h3>
-          <ul class="space-y-4 text-sm">
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">AI Capabilities and Limitations</p>
-              <p class="text-slate-500 dark:text-slate-400">Anthropic Academy / Claude Academy · Nov 2026 · Verify: https://academy.claude.com/verify/eb08ad443b181a8005401ad008eebd4c</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Introduction to Large Language Models</p>
-              <p class="text-slate-500 dark:text-slate-400">Google Cloud Skills · 2026 · Verify: https://partner.skills.google/public_profiles/69b5e26f-e312-4353-a798-6aa1c29b51e7/badges/29935487</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Good Clinical Practice (GCP — ICH E6(R3))</p>
-              <p class="text-slate-500 dark:text-slate-400">NIH / NIDA Clinical Trials Network · Nov 2026 (expires Nov 2029) · Version 6 effective 01-Apr-2026</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Certifiable Webinar Series I on Digital Health</p>
-              <p class="text-slate-500 dark:text-slate-400">PAHO / Virtual Campus of Public Health (CVSP) · Jul 2025 · 5h · Verify code: 443fc85a-79f2-4ff2-bc8e-dca519ca9069</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Claude Academy: AI Fluency — Framework and Foundations</p>
-              <p class="text-slate-500 dark:text-slate-400">Anthropic · Nov 2026 · Credential ID: bab4c9b32dc61887f8d0a64247fe239c</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Generative AI for Healthcare</p>
-              <p class="text-slate-500 dark:text-slate-400">Google Cloud Skills Boost · 2026</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Evaluations of AI Applications in Healthcare</p>
-              <p class="text-slate-500 dark:text-slate-400">Coursera · 2026</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Google Data Analytics (2 courses)</p>
-              <p class="text-slate-500 dark:text-slate-400">Coursera · 2025</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Python for Data Analysis</p>
-              <p class="text-slate-500 dark:text-slate-400">pandas · data cleaning · visualization</p>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-            Telehealth &amp; Digital Health
-          </h3>
-          <ul class="space-y-4 text-sm">
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Integration of Telehealth in Primary Care with Simulation Models</p>
-              <p class="text-slate-500 dark:text-slate-400">PAHO / Virtual Campus of Public Health (CVSP) · 2026 · 40h · 90% grade</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Cycle II: Artificial Intelligence in Health</p>
-              <p class="text-slate-500 dark:text-slate-400">PAHO / CVSP · Dec 2026</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Cycle III: Telesalud y Telemedicina (Telehealth &amp; Telemedicine)</p>
-              <p class="text-slate-500 dark:text-slate-400">PAHO / CVSP · 2026 · 5h · 100% grade</p>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4 pb-2 border-b border-slate-200 dark:border-slate-800">
-            Clinical Research &amp; Ethics
-          </h3>
-          <ul class="space-y-4 text-sm">
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Biostatistics for Health Research</p>
-              <p class="text-slate-500 dark:text-slate-400">Great Learning Academy · Dec 2026</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Public Health Ethics</p>
-              <p class="text-slate-500 dark:text-slate-400">Pan American Health Organization (PAHO) · 2025</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">MEAL in Emergencies</p>
-              <p class="text-slate-500 dark:text-slate-400">Kaya Connect (Humanitarian Leadership Academy) · Dec 2026</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Monitoring &amp; Evaluation Practices / M&amp;E in Emergencies</p>
-              <p class="text-slate-500 dark:text-slate-400">DisasterReady.org · Dec 2026</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">INSO NGO Security Management</p>
-              <p class="text-slate-500 dark:text-slate-400">International NGO Safety Organisation / DisasterReady · 2026 · 4h</p>
-            </li>
-            <li>
-              <p class="font-semibold text-slate-900 dark:text-white">Clinical EKG</p>
-              <p class="text-slate-500 dark:text-slate-400">Clínica El Ávila / Proyecto Mayu · 2023</p>
-            </li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="mt-12">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Languages</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <span class="font-semibold text-slate-900 dark:text-white">Spanish</span>
-            <span class="text-slate-500 dark:text-slate-400 ml-2">— Native</span>
+      <!-- Core Skills & Languages -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-10 reveal-item">
+        <div class="lg:col-span-8 spotlight-card rounded-2xl p-6">
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Core Competencies</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="chip bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">Clinical LLM Evaluation</span>
+            <span class="chip bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">RLHF &amp; Safety Rubrics</span>
+            <span class="chip bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">Cohen's κ &amp; QC Audits</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Clinical Research</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Evidence-Based Medicine</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Biostatistics &amp; Python (pandas)</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Epidemiology &amp; Surveillance</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Telemedicine &amp; Digital Health</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">MEAL / M&amp;E Frameworks</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Disaster &amp; Humanitarian Health</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Infectious Diseases</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Maternal-Fetal Medicine</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Scientific Writing</span>
+            <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Git / GitHub</span>
           </div>
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
-            <span class="font-semibold text-slate-900 dark:text-white">English</span>
-            <span class="text-slate-500 dark:text-slate-400 ml-2">— C1/C2 (Professional Working Proficiency)</span>
+        </div>
+        <div class="lg:col-span-4 spotlight-card rounded-2xl p-6 flex flex-col justify-center gap-3">
+          <h3 class="font-display text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Languages</h3>
+          <div class="flex items-center justify-between rounded-xl border border-slate-200/70 dark:border-slate-800 px-4 py-3">
+            <span class="font-semibold text-sm text-slate-900 dark:text-white">Spanish</span>
+            <span class="chip bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Native</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-slate-200/70 dark:border-slate-800 px-4 py-3">
+            <span class="font-semibold text-sm text-slate-900 dark:text-white">English</span>
+            <span class="chip bg-blue-500/10 text-blue-700 dark:text-sky-300 border border-blue-500/20">C1 / C2 Proficient</span>
           </div>
         </div>
       </div>
 
-      <div class="mt-10">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Core Skills</h3>
-        <div class="flex flex-wrap gap-2">
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Clinical LLM Evaluation</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">RLHF &amp; Safety Rubrics</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Clinical Research</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Evidence-Based Medicine</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Medical Data Analysis (R, Python, STATA)</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Epidemiology &amp; Surveillance</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Program Management &amp; Leadership</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Monitoring &amp; Evaluation (M&amp;E)</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Disaster &amp; Humanitarian Health</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Maternal-Fetal Medicine</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Infectious Diseases</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Scientific Writing</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Git / GitHub</span>
-          <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent">Bash &amp; Python Automation</span>
+      <!-- Filter + Search Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 reveal-item">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter certificates">
+          <button type="button" data-cert-filter="all" aria-pressed="true" class="filter-pill is-active px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">All</button>
+          <button type="button" data-cert-filter="ai" aria-pressed="false" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">AI &amp; Data</button>
+          <button type="button" data-cert-filter="paho" aria-pressed="false" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">PAHO / Digital Health</button>
+          <button type="button" data-cert-filter="meal" aria-pressed="false" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Humanitarian &amp; M&amp;E</button>
+          <button type="button" data-cert-filter="clinical" aria-pressed="false" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Clinical &amp; Research</button>
+          <button type="button" data-cert-filter="honors" aria-pressed="false" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Honors &amp; Congress</button>
+        </div>
+        <div class="relative w-full md:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="cert-search" type="search" placeholder="Search credentials..." aria-label="Search credentials"
+            class="w-full pl-9 pr-3 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-500" />
         </div>
       </div>
 
-      <div class="mt-12">
-        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Certificates &amp; Credentials</h3>
-        <p class="text-slate-500 dark:text-slate-400 mb-6">Official certificates and credentials available for download.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          <a href="assets/certificates/claude-academy-ai-capabilities-limitations.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-brand-200 dark:border-brand-800/60 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-brand-700 dark:text-brand-400 mb-1">AI Capabilities and Limitations</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Anthropic Academy · Nov 2026</p>
-          </a>
-          <a href="https://partner.skills.google/public_profiles/69b5e26f-e312-4353-a798-6aa1c29b51e7/badges/29935487" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-brand-200 dark:border-brand-800/60 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-brand-700 dark:text-brand-400 mb-1">Introduction to Large Language Models</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Google Cloud Skills · 2026</p>
-          </a>
-          <a href="assets/certificates/gcp-nida-certificate.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Good Clinical Practice (GCP)</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">NIH / NIDA CTN · Nov 2026</p>
-          </a>
-          <a href="assets/certificates/paho-cvsp-series-i-digital-health.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Webinar Series I on Digital Health</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">PAHO / CVSP · Jul 2025 · 5h</p>
-          </a>
-          <a href="assets/certificates/claude-academy-badge-ai-fluency-framework-foundations (1).pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-brand-200 dark:border-brand-800/60 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-brand-700 dark:text-brand-400 mb-1">Claude Academy: AI Fluency</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Anthropic · Nov 2026</p>
-          </a>
-          <a href="assets/certificates/INSO Certificado Daniel.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">INSO NGO Security Management</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">INSO / DisasterReady · 2026</p>
-          </a>
-          <a href="assets/certificates/Coursera MOBKJL5QJBFX.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Ask Questions to Make Data-Driven Decisions</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Google/Coursera · 2025</p>
-          </a>
-          <a href="assets/certificates/Coursera MSA5M82FV7LY.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Foundations: Data, Data, Everywhere</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Google/Coursera · 2025</p>
-          </a>
-          <a href="assets/certificates/Integracion_de_la_telesalud_en_el_primer_nivel_de_atencion_con_la_aplicacion_de_modelos_de_simulacion-Certificado_del_curso_9877928.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Telehealth Integration in Primary Care</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">PAHO/CVSP · 2026 · 40h</p>
-          </a>
-          <a href="assets/certificates/Certificado del curso Etica SP.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Public Health Ethics</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">PAHO/OPS · 2025</p>
-          </a>
-          <a href="assets/certificates/CERTIFICADO DIAGNOSTICO EN IMAGENOLOGIA.PNG" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Diagnóstico en Imagenología</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">UCV · 2020</p>
-          </a>
-          <a href="assets/certificates/ACP Daniel_Patiño.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">ACP Scientific Session</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">American College of Physicians · 2023</p>
-          </a>
-          <a href="assets/certificates/CERTIFICADO  CURSO COVID .jpeg" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">COVID-19 Generalidades</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">UCV · 2020</p>
-          </a>
-          <a href="assets/certificates/certificado futuro biotecnología Daniel Patiño.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">El futuro de la biotecnología</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Fac. Farmacia UCV · 2018</p>
-          </a>
-          <a href="assets/certificates/Certificado Director Vive Mas Daniel.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Director General — Fundación Vive Más</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">2024-2025</p>
-          </a>
-          <a href="assets/certificates/Certificado2do lugar sociem 2025 Daniel Patino.png" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">2nd Place Clinical Cases — XII CCIEM</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">2025</p>
-          </a>
-          <a href="assets/certificates/Certificado Udocz Daniel.pdf" target="_blank" rel="noopener noreferrer" class="card-hover rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center">
-            <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Udocz Certificate</p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Clinical training</p>
-          </a>
+      <!-- Certificates Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 reveal-item">
+        <a data-cert-category="paho" href="assets/certificates/paho-cvsp-cycle-ii-ai-in-health-2025.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4 border-cyan-500/30">
+          <p class="text-xs font-bold text-cyan-700 dark:text-cyan-400">Cycle II: Artificial Intelligence in Health</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PAHO / CVSP · Dec 2025 · 5h · 95%</p>
+        </a>
+        <a data-cert-category="meal" href="assets/certificates/disasterready-save-the-children-meal-emergencies-2026.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4 border-emerald-500/30">
+          <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400">MEAL in Emergencies</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Save the Children / DisasterReady · Dec 2026 · 2h</p>
+        </a>
+        <div data-cert-category="meal" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">MEAL in Emergencies (Kaya)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Kaya Connect / HLA · Dec 2026 · Completed</p>
         </div>
-        <p class="mt-4 text-xs text-slate-400 dark:text-slate-500 text-center">
-          All 54 certificates and supporting documents are available in <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded text-slate-600 dark:text-slate-300">/assets/certificates/</code>. Contact me for any specific document.
-        </p>
+        <div data-cert-category="ai" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Biostatistics for Health Research</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Great Learning Academy · Dec 2026 · Completed</p>
+        </div>
+        <a data-cert-category="ai" href="assets/certificates/claude-academy-ai-capabilities-limitations.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">AI Capabilities and Limitations</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Anthropic Academy · Nov 2026</p>
+        </a>
+        <a data-cert-category="ai" href="assets/certificates/claude-academy-badge-ai-fluency-framework-foundations (1).pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">AI Fluency: Framework &amp; Foundations</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Anthropic Academy · Nov 2026</p>
+        </a>
+        <a data-cert-category="ai" href="https://partner.skills.google/public_profiles/69b5e26f-e312-4353-a798-6aa1c29b51e7/badges/29935487" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Introduction to Large Language Models</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Google Cloud Skills · 2026 (Badge)</p>
+        </a>
+        <a data-cert-category="clinical" href="assets/certificates/gcp-nida-certificate.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Good Clinical Practice (ICH E6(R3))</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">NIH / NIDA CTN · Nov 2026 (valid to 2029)</p>
+        </a>
+        <a data-cert-category="paho" href="assets/certificates/Integracion_de_la_telesalud_en_el_primer_nivel_de_atencion_con_la_aplicacion_de_modelos_de_simulacion-Certificado_del_curso_9877928.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Telehealth Integration in Primary Care</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PAHO / CVSP · 2026 · 40h · 90%</p>
+        </a>
+        <a data-cert-category="paho" href="assets/certificates/paho-cvsp-series-i-digital-health.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Webinar Series I on Digital Health</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PAHO / CVSP · Jul 2025 · 5h</p>
+        </a>
+        <div data-cert-category="paho" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Cycle III: Telehealth &amp; Telemedicine</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PAHO / CVSP · 2026 · 5h · 100%</p>
+        </div>
+        <a data-cert-category="paho" href="assets/certificates/Certificado del curso Etica SP.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Public Health Ethics</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">PAHO / OPS · 2025</p>
+        </a>
+        <a data-cert-category="meal" href="assets/certificates/INSO Certificado Daniel.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">INSO NGO Security Management</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">INSO / DisasterReady · Nov 2026 · 4h</p>
+        </a>
+        <a data-cert-category="ai" href="assets/certificates/Coursera MOBKJL5QJBFX.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Ask Questions to Make Data-Driven Decisions</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Google / Coursera · Aug 2025</p>
+        </a>
+        <a data-cert-category="ai" href="assets/certificates/Coursera MSA5M82FV7LY.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Foundations: Data, Data, Everywhere</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Google / Coursera · Aug 2025</p>
+        </a>
+        <a data-cert-category="honors" href="assets/certificates/ucv-cum-laude-2026.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Cum Laude Distinction (17/20)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UCV Faculty of Medicine · Dec 2026</p>
+        </a>
+        <a data-cert-category="honors" href="assets/certificates/svu-urology-congress-rezum-2026.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">XXXVI SVU Urology Congress (Rezum)</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Trabajo Libre · Nov 2026 · 21 FMV credits</p>
+        </a>
+        <a data-cert-category="clinical" href="assets/certificates/ACP Daniel_Patiño.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">XXXI Scientific Session</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">American College of Physicians · 2023</p>
+        </a>
+        <a data-cert-category="clinical" href="assets/certificates/CERTIFICADO DIAGNOSTICO EN IMAGENOLOGIA.PNG" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Diagnóstico en Imagenología</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UCV · 2020</p>
+        </a>
+        <a data-cert-category="clinical" href="assets/certificates/CERTIFICADO  CURSO COVID .jpeg" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">COVID-19 Generalidades</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">UCV · 2020</p>
+        </a>
+        <a data-cert-category="clinical" href="assets/certificates/certificado futuro biotecnología Daniel Patiño.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">El futuro de la biotecnología</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Fac. Farmacia UCV · 2018</p>
+        </a>
+        <a data-cert-category="meal" href="assets/certificates/Certificado Director Vive Mas Daniel.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Director General — Vive Más</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Fundación Vive Más · 2024&ndash;2025</p>
+        </a>
+        <a data-cert-category="honors" href="assets/certificates/Certificado2do lugar sociem 2025 Daniel Patino.png" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">2nd Place Clinical Cases — XII CCIEM</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">SOCIEM UCV · 2025</p>
+        </a>
+        <a data-cert-category="clinical" href="assets/certificates/Certificado Udocz Daniel.pdf" target="_blank" rel="noopener noreferrer" class="spotlight-card rounded-2xl p-4">
+          <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Educational Content Contributor</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">uDocz · Sep 2024</p>
+        </a>
       </div>
+
+      <p id="cert-empty" class="hidden text-center text-sm text-slate-500 dark:text-slate-400 py-8">
+        No matching credentials found. Try clearing the search filter.
+      </p>
+
+      <p class="mt-5 text-xs text-slate-500 dark:text-slate-400 text-center">
+        Showing <strong id="cert-visible-count" class="font-mono-tech text-slate-700 dark:text-slate-200">24</strong> highlighted credentials ·
+        <strong>47 verified public files</strong> archived in <code class="font-mono-tech px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">/assets/certificates/</code>.
+      </p>
     </section>
 
   </main>
 
   <!-- ============================ FOOTER ============================ -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-    <div class="max-w-7xl mx-auto px-5 sm:px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
-      <div class="font-semibold text-slate-900 dark:text-white text-center md:text-left">
-        Daniel Alejandro Patiño Sepúlveda, MD <span class="font-normal text-slate-400 dark:text-slate-500">— Clinical AI · Health Data · Digital Health</span>
+  <footer class="border-t border-slate-200/70 dark:border-slate-800/80 bg-white/70 dark:bg-slate-950/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-5 text-sm text-slate-500 dark:text-slate-400">
+      <div class="text-center md:text-left">
+        <p class="font-display font-bold text-slate-900 dark:text-white">
+          Daniel Alejandro Patiño Sepúlveda, MD
+        </p>
+        <p class="text-xs mt-0.5">Clinical AI Evaluation · Health Data · Digital &amp; Humanitarian Health</p>
       </div>
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-        <span>Caracas, Venezuela</span>
-        <a href="tel:+584242768007" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">+58 424 276 8007</a>
-        <a href="mailto:dapase3@gmail.com" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">dapase3@gmail.com</a>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+        <a href="mailto:dapase3@gmail.com" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">dapase3@gmail.com</a>
+        <a href="tel:+584242768007" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">+58 424 276 8007</a>
+        <a href="https://github.com/Dapase12" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/daniel-alejandro-pati%C3%B1o-sep%C3%BAlveda-0166382a8" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">LinkedIn</a>
+        <a href="https://orcid.org/0009-0009-4627-0798" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">ORCID</a>
       </div>
-      <div class="text-xs">© 2026 Daniel Alejandro Patiño Sepúlveda, MD.</div>
+      <a href="#hero" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i> Back to top
+      </a>
     </div>
   </footer>
 
-  <!-- ============================ SCRIPTS ============================ -->
-  <script>
-    (function () {
-      var html = document.documentElement;
-      var themeToggle = document.getElementById('theme-toggle');
-      var sunIcon = document.getElementById('theme-icon-sun');
-      var moonIcon = document.getElementById('theme-icon-moon');
-      var THEME_KEY = 'dp-portfolio-theme';
+  <!-- Toast -->
+  <div id="toast" class="toast rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-2xl border border-slate-700/60 dark:border-slate-300 flex items-center gap-2" role="status" aria-live="polite">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+    <span id="toast-msg">Copied</span>
+  </div>
 
-      function updateIcon(isDark) {
-        if (!sunIcon || !moonIcon) return;
-        sunIcon.style.display = isDark ? 'block' : 'none';
-        moonIcon.style.display = isDark ? 'none' : 'block';
-      }
-
-      function applyTheme(theme) {
-        var isDark = theme === 'dark';
-        html.classList.toggle('dark', isDark);
-        html.classList.toggle('light', !isDark);
-        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
-        updateIcon(isDark);
-      }
-
-      var saved = null;
-      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-      if (saved === 'dark' || saved === 'light') {
-        applyTheme(saved);
-      } else {
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        applyTheme(prefersDark ? 'dark' : 'light');
-      }
-
-      if (themeToggle) {
-        themeToggle.addEventListener('click', function () {
-          var isDark = html.classList.contains('dark');
-          applyTheme(isDark ? 'light' : 'dark');
-        });
-      }
-
-      var menuBtn = document.getElementById('mobile-menu-btn');
-      var mobileMenu = document.getElementById('mobile-menu');
-      if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', function () {
-          var isHidden = mobileMenu.classList.toggle('hidden');
-          menuBtn.setAttribute('aria-expanded', String(!isHidden));
-        });
-        mobileMenu.addEventListener('click', function (event) {
-          if (event.target.tagName === 'A') {
-            mobileMenu.classList.add('hidden');
-            menuBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-      }
-    })();
-  </script>
-
+  <!-- Scripts (CDN with graceful fallback) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
